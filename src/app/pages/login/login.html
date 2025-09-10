@@ -1,0 +1,8 @@
+<form id='loginForm'>
+<main class="container-login">
+        <h1>Welcome</h1>
+        <input type="text" class="input-login" name="userName" [(ngModel)]="loginUser.userName" placeholder="User Name"/>
+        <input type="password" class="input-password" name="password" [(ngModel)]="loginUser.password" placeholder="Password"/>
+        <button class="glow-on-hover" type="button" (click)="onLogin()">Login</button>
+</main>
+</form>

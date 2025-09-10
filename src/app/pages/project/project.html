@@ -1,0 +1,89 @@
+<div class="row" style="margin-top: 30px; margin-left: 30px;">
+@if(showProjectList){
+<div class="col-md-12">
+    <div class="container">
+        <div class="row">
+        <div class="col-md-9">
+        <h4>Project List</h4>
+        </div>
+        <div class="col-md-3">
+        <button type="button" class="btn addnewUser" (click)="openAddNewProject()">Create New Project</button>
+        </div>
+        </div>
+        <table id="employeeTable">
+            <thead>
+                <tr>
+                    <th>Project Id</th>
+                    <th>Project Name</th>
+                    <th>Client Name</th>
+                    <th>Start Date</th>
+                    <th>Lead By Employee</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+          @for(project of projectModelList; track $index){
+                  <tr>
+                    <th>{{project.projectId}}</th>
+                    <th>{{project.projectName}}</th>
+                    <th>{{project.clientName}}</th>
+                    <th>{{project.startDate}}</th>
+                    <th>{{project.leadByEmpId}}</th>
+                    <th>
+                    <button type="button" class="btn-delete" (click)="onDelete(project.projectId)">Delete</button>
+                    <button type="button" class="btn-update" (click)="onProjectUpdate(project.projectId)">Update</button></th>
+                   
+                </tr>               
+               }
+                 
+            </tbody>
+        </table>
+    </div>
+</div>
+} @else {
+<div class="col-md-12">
+<div class="container">
+    <div class="row">
+        <div class="col-md-9">
+        <h4>Create New Project</h4>
+        </div>
+        <div class="col-md-3">
+        <button type="button" class="btn addnewUser" (click)="closeAddNewProject()">Close</button>
+        </div>
+    </div>
+        <form id="projectForm">
+            <label for="projectName">Project Name:</label>
+            <input type="text" name ="projectName "id="projectName" placeholder="Enter Project Name"   [(ngModel)]="projectModel.projectName" class="form-control" required>
+
+             <label for="clientName">Client Name:</label>
+            <input type="text" name ="clientName "id="clientName"  placeholder="Enter Client Name"  [(ngModel)]="projectModel.clientName" class="form-control"  required>
+
+             <label for="leadByEmpId">Lead By Employee Id:</label>
+            <select name="text" name="leadByEmpId" id="leadByEmpId" [(ngModel)]="projectModel.leadByEmpId" class="form-control" required>
+            <option value="Select Lead Employee Id"></option>
+            @for(item of employeemodelList;track $index){
+                <option [value]="item.employeeId">{{item.employeeName}}</option>
+            }
+            </select>
+
+            <label for="contactPerson">Contact Person:</label>
+            <input type="text" name ="contactPerson "id="contactPerson" placeholder="Enter Contact Person" [(ngModel)]="projectModel.contactPerson" class="form-control"  required>
+
+             <label for="contactNo">Contact Number:</label>
+             <input type="text" name ="contactNo "id="contactNo" placeholder="Enter Contact Number" [(ngModel)]="projectModel.contactNo" class="form-control"  required>
+
+             <label for="emailId">Email Id:</label>
+             <input type="text" name ="emailId "id="emailId" placeholder="Enter Email Id" [(ngModel)]="projectModel.emailId" class="form-control"  required>
+
+            @if(projectModel.projectId==0){
+            <button type="button" (click)="addNewProject()">Create New Project</button>
+             } @else {
+            <button type="button" (click)="updateProject()">Update Project Details</button>
+             }
+             
+        </form>
+    </div>
+</div>
+}
+
+</div>

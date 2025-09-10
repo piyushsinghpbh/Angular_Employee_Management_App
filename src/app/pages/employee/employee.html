@@ -1,0 +1,101 @@
+<div class="row" style="margin-top: 30px; margin-left: 30px;">
+
+<div class="col-md-8">
+    <div class="container">
+        <div class="row">
+        <div class="col-md-4">
+        <h4>Employee List</h4>
+        </div>
+        <div class="col-md-5">
+        <input class="form-control me-2" type="search" (keyup)="updateField($event)" placeholder="Search" aria-label="Search">
+        </div>
+        <div class="col-md-3">
+        
+        <button type="button" class="btn addnewUser" (click)="openAddNewUser()">New User</button>
+        </div>
+        </div>
+        <table id="employeeTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Contact No</th>
+                    <th>Department</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+               @for(item of employeemodelList; track $index){
+                  <tr>
+                    <th>{{item.employeeName}}</th>
+                    <th>{{item.emailId}}</th>
+                    <th>{{item.contactNo}}</th>
+                    <th>{{item.deptId}}</th>
+                    <th>
+                    <button type="button" class="btn-delete" (click)="onDelete(item.employeeId)">Delete</button>
+                    <button type="button" class="btn-update" (click)="onUserUpdate(item)">Update</button></th>
+                </tr>
+
+               }
+            </tbody>
+        </table>
+    </div>
+</div>
+@if(showAddNewUser){
+<div class="col-md-4">
+<div class="container">
+          <div class="row">
+        <div class="col-md-9">
+            <h4>Create New Emp:</h4>
+            </div>
+            <div class="col-md-3">
+            
+            <button type="button" class="btn addnewUser" (click)="hideAddNewUser()">Close</button>
+            </div>
+        </div>
+        <form id="employeeForm">
+            <label for="employeeName">Name:</label>
+            <input type="text" name ="employeeName "id="employeeName" placeholder="Enter Your Name"  [(ngModel)]="employeemodel.employeeName" class="form-control" required>
+
+             <label for="contactNo">Contact No:</label>
+            <input type="text" name ="contactNo "id="contactNo"  placeholder="Enter Your Contact No" [(ngModel)]="employeemodel.contactNo" class="form-control"  required>
+
+             <label for="emailId">Email Id:</label>
+            <input type="email" name ="emailId "id="emailId"  placeholder="Enter Your Email Id"   [(ngModel)]="employeemodel.emailId" class="form-control"  required>
+
+            <label for="password">Password:</label>
+            <input type="password" name ="password "id="password" placeholder="Password" [(ngModel)]="employeemodel.password" class="form-control"  required>
+
+            <label for="deptid">Parent Department</label>
+            <select name="text" name="deptid" id="deptid" (change)="onDeptChange()" [(ngModel)]="deptid" class="form-control" required>
+            <option value="0">Select Parent Department</option>
+                @for(item of parentDeptList;track $index){
+                <option [value]="item.departmentId">{{item.departmentName}}</option>
+                }
+             </select>
+
+            <label>Child Department</label>
+            <select name="text" name="cDepartmentId" id="cDepartmentId" [(ngModel)]="employeemodel.deptId" class="form-control" required>
+            <option value="Select Child Department">Select Child Department</option>
+            @for(item of childDeptList;track $index){
+                <option [value]="item.childDeptId">{{item.departmentName}}</option>
+            }
+             </select>
+ 
+            <label>Gender</label>
+            <select name="text" name="gender" id="gender"   [(ngModel)]="employeemodel.gender" class="form-control" required>
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+             </select>
+             <br>
+             @if(employeemodel.employeeId==0){
+            <button type="button" (click)="createNewemployee()">Add Employee</button>
+             } @else {
+                            <button type="button" (click)="updateEmployee()">Update Employee</button>
+             }
+        </form>
+    </div>
+</div>
+}
+</div>
